@@ -1,13 +1,24 @@
 {% extends 'posts/base.html' %}
+{% block title %}Feed — SecureApp{% endblock %}
 {% block content %}
-<h1>Posts</h1>
-{% for post in posts %}
-  <article>
-    <h2><a href="{% url 'posts:post_detail' post.pk %}">{{ post.name }}</a></h2>
-    <p>{{ post.description }}</p>
-    <img src="{% url 'posts:media' post.image_filename %}" alt="post image" width="200" />
-  </article>
-{% empty %}
-  <p>No posts yet.</p>
-{% endfor %}
+<div class="feed-page">
+
+  <div class="feed-header">
+    <h1>Posts</h1>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'posts:post_create' %}" class="btn">+ New post</a>
+    {% endif %}
+  </div>
+
+  {% for post in posts %}
+    <article>
+      <h2><a href="{% url 'posts:post_detail' post.pk %}">{{ post.name }}</a></h2>
+      <p>{{ post.description }}</p>
+      <img src="{% url 'posts:media' post.image_filename %}" alt="post image" width="200" />
+    </article>
+  {% empty %}
+    <p class="feed-empty">No posts yet — be the first to share something!</p>
+  {% endfor %}
+
+</div>
 {% endblock %}

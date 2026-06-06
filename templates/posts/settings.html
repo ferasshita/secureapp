@@ -1,34 +1,48 @@
 {% extends 'posts/base.html' %}
 {% load static %}
+{% block title %}Settings — SecureApp{% endblock %}
 {% block content %}
-<h1>Settings</h1>
-<p>{{ lost_key_note }}</p>
+<div class="settings-page">
+  <h1>Settings</h1>
 
-<h2>Email</h2>
-<form method="post" autocomplete="off">
-  {% csrf_token %}
-  {{ email_form.as_p }}
-  <button type="submit">Update email</button>
-</form>
+  {% if lost_key_note %}
+    <p class="lost-key-note">{{ lost_key_note }}</p>
+  {% endif %}
 
-<h2>Password</h2>
-<a href="{% url 'posts:password_change' %}">Change password</a>
+  <div class="settings-section">
+    <h2>Email</h2>
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+      {{ email_form.as_p }}
+      <button type="submit">Update email</button>
+    </form>
+  </div>
 
-<h2>Passkeys</h2>
-<ul>
-  {% for key in passkeys %}
-    <li>{{ key.name }} ({{ key.created_at }})
-      <a href="{% url 'posts:passkey_delete' key.id %}">Delete</a>
-    </li>
-  {% empty %}
-    <li>No passkeys registered.</li>
-  {% endfor %}
-</ul>
-<button id="register-passkey" type="button"
-        data-register-options-url="{% url 'posts:passkey_register_options' %}"
-        data-register-verify-url="{% url 'posts:passkey_register_verify' %}"
-        data-csrf-token="{{ csrf_token }}">Add passkey</button>
-<pre id="passkey-error"></pre>
+  <div class="settings-section">
+    <h2>Password</h2>
+    <a href="{% url 'posts:password_change' %}" class="btn btn-secondary">Change password</a>
+  </div>
+
+  <div class="settings-section">
+    <h2>Passkeys</h2>
+    <ul>
+      {% for key in passkeys %}
+        <li>
+          <span>{{ key.name }} <span class="text-muted">— {{ key.created_at }}</span></span>
+          <a href="{% url 'posts:passkey_delete' key.id %}">Delete</a>
+        </li>
+      {% empty %}
+        <li><span class="text-muted">No passkeys registered.</span></li>
+      {% endfor %}
+    </ul>
+    <button id="register-passkey" type="button"
+            style="margin-top:14px;"
+            data-register-options-url="{% url 'posts:passkey_register_options' %}"
+            data-register-verify-url="{% url 'posts:passkey_register_verify' %}"
+            data-csrf-token="{{ csrf_token }}">Add passkey</button>
+    <pre id="passkey-error"></pre>
+  </div>
+</div>
 
 <script src="{% static 'posts/webauthn.js' %}"></script>
 {% endblock %}

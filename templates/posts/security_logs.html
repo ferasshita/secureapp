@@ -1,6 +1,9 @@
 {% extends 'posts/base.html' %}
+{% block title %}Security logs — SecureApp{% endblock %}
 {% block content %}
-<h1>Recent security logs</h1>
-<pre>{% for line in lines %}{{ line }}
+<div class="logs-page">
+  <h1>Recent security logs</h1>
+  <pre>{% for line in lines %}{{ line }}
 {% endfor %}</pre>
+</div>
 {% endblock %}
