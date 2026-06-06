@@ -1,10 +1,13 @@
 {% extends 'posts/base.html' %}
+{% block title %}Delete passkey — SecureApp{% endblock %}
 {% block content %}
-<h1>Delete passkey</h1>
-<p>To remove {{ credential.name }}, re-enter your password.</p>
-<form method="post" autocomplete="off">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Delete passkey</button>
-</form>
+<div class="danger-card">
+  <h1>Delete passkey</h1>
+  <p>To remove <strong>{{ credential.name }}</strong>, re-enter your password.</p>
+  <form method="post" autocomplete="off">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn-danger">Delete passkey</button>
+  </form>
+</div>
 {% endblock %}

@@ -72,7 +72,6 @@ def login_view(request: HttpRequest) -> HttpResponse:
             security_log("password_step_success", username=user.username)
             return redirect("posts:mfa_verify")
         else:
-            messages.error(request, "Invalid credentials.")
             security_log("password_step_failure", username=request.POST.get("username", ""))
 
     return render(request, "posts/login.html", {"form": form})

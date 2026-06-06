@@ -1,11 +1,15 @@
 {% extends 'posts/base.html' %}
 {% load static %}
 {% load csp %}
+{% block title %}Verify — SecureApp{% endblock %}
 {% block content %}
-<h1>Passkey verification</h1>
-<p>Use your registered passkey to complete sign-in.</p>
-<button id="verify-passkey" type="button">Verify with passkey</button>
-<pre id="error"></pre>
+<div class="mfa-card">
+  <h1>Passkey verification</h1>
+  <p>Use your registered passkey to complete sign-in.</p>
+  <button id="verify-passkey" type="button">Verify with passkey</button>
+  <pre id="error"></pre>
+</div>
+
 <script nonce="{% csp_nonce %}" src="{% static 'posts/webauthn.js' %}"></script>
 <script nonce="{% csp_nonce %}">
 document.getElementById('verify-passkey').addEventListener('click', async () => {
@@ -21,8 +25,8 @@ document.getElementById('verify-passkey').addEventListener('click', async () => 
       type: cred.type,
       response: {
         authenticatorData: encodeBase64url(cred.response.authenticatorData),
-        clientDataJSON: encodeBase64url(cred.response.clientDataJSON),
-        signature: encodeBase64url(cred.response.signature),
+        clientDataJSON:    encodeBase64url(cred.response.clientDataJSON),
+        signature:         encodeBase64url(cred.response.signature),
         userHandle: cred.response.userHandle ? encodeBase64url(cred.response.userHandle) : null,
       },
       clientExtensionResults: cred.getClientExtensionResults(),

@@ -1,12 +1,16 @@
 {% extends 'posts/base.html' %}
+{% block title %}{{ object.name }} — SecureApp{% endblock %}
 {% block content %}
-<h1>{{ object.name }}</h1>
-<p>{{ object.description }}</p>
-<img src="{% url 'posts:media' object.image_filename %}" alt="post image" width="300" />
-{% if object.owner == request.user %}
-  <form method="post" action="{% url 'posts:post_delete' object.pk %}">
-    {% csrf_token %}
-    <button type="submit">Delete</button>
-  </form>
-{% endif %}
+<div class="post-detail">
+  <h1>{{ object.name }}</h1>
+  <p>{{ object.description }}</p>
+  <img src="{% url 'posts:media' object.image_filename %}" alt="post image" width="300" />
+
+  {% if object.owner == request.user %}
+    <form method="post" action="{% url 'posts:post_delete' object.pk %}" style="margin-top:20px;">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger">Delete post</button>
+    </form>
+  {% endif %}
+</div>
 {% endblock %}

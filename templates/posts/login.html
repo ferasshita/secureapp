@@ -1,11 +1,16 @@
 {% extends 'posts/base.html' %}
+{% block title %}Sign in — SecureApp{% endblock %}
 {% block content %}
-<h1>Login</h1>
-<form method="post" autocomplete="off">
-  {% csrf_token %}
-  <input type="hidden" name="next" value="{{ request.GET.next }}" />
-  {{ form.as_p }}
-  <button type="submit">Continue</button>
-</form>
-<a href="{% url 'posts:password_reset' %}">Forgot password?</a>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Sign in</h1>
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}" />
+      {{ form.as_p }}
+      <button type="submit">Continue</button>
+    </form>
+    <a href="{% url 'posts:password_reset' %}" class="forgot-link">Forgot password?</a>
+  </div>
+</div>
 {% endblock %}
