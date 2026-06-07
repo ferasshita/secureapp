@@ -1,4 +1,4 @@
-Django==5.1.14
+Django==6.0.4
 argon2-cffi==25.1.0
 django-axes==7.1.0
 django-ratelimit==4.1.0

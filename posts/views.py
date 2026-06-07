@@ -15,6 +15,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.utils.decorators import method_decorator
+from django.utils.http import url_has_allowed_host_and_scheme as is_safe_url
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
 from django.views.generic import CreateView, DeleteView, DetailView, ListView
@@ -72,7 +73,8 @@ def login_view(request: HttpRequest) -> HttpResponse:
             security_log("password_step_success", username=user.username)
             return redirect("posts:mfa_verify")
         else:
-            security_log("password_step_failure", username=request.POST.get("username", ""))
+            # Use cleaned data from the form to avoid relying on raw POST after validation.
+            security_log("password_step_failure", username=form.cleaned_data.get("username", ""))
 
     return render(request, "posts/login.html", {"form": form})
 
@@ -120,7 +122,10 @@ def logout_view(request: HttpRequest) -> HttpResponse:
 @login_required
 def mfa_verify_view(request: HttpRequest) -> HttpResponse:
     if request.session.get("mfa_verified"):
-        return redirect(request.session.get("post_mfa_redirect", reverse("posts:home")))
+        redirect_url = request.session.get("post_mfa_redirect", reverse("posts:home"))
+        if not is_safe_url(redirect_url, allowed_hosts={request.get_host()}):
+            redirect_url = reverse("posts:home")
+        return redirect(redirect_url)
     if not request.user.passkeys.exists():
         messages.warning(request, "You need to register a passkey first.")
         return redirect("posts:settings")
@@ -151,7 +156,7 @@ def mfa_auth_options(request: HttpRequest) -> JsonResponse:
                 {"type": "public-key", "alg": -7},  # ES256
                 {"type": "public-key", "alg": -257},  # RS256
             ],
-            "excludeCredentials": exclude_credentials,
+            "allowCredentials": allow_credentials,
             "authenticatorSelection": {"userVerification": "required"},
             "timeout": 60000,
         }
@@ -187,7 +192,10 @@ def mfa_auth_verify(request: HttpRequest) -> JsonResponse:
     request.session["mfa_verified"] = True
     request.session.cycle_key()
     security_log("passkey_assertion_success", username=request.user.username)
-    return JsonResponse({"ok": True, "redirect": request.session.get("post_mfa_redirect", reverse("posts:home"))})
+    redirect_url = request.session.get("post_mfa_redirect", reverse("posts:home"))
+    if not is_safe_url(redirect_url, allowed_hosts={request.get_host()}):
+        redirect_url = reverse("posts:home")
+    return JsonResponse({"ok": True, "redirect": redirect_url})
 
 
 @login_required

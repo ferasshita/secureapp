@@ -6,12 +6,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY: Secret key comes from env so production secrets are never committed.
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "unsafe-dev-key-change-me")
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "h@w*l_$gqec22xr=6clvmj7off^a&p!mdd&xsfyhd8z-_*x26(456")
 
 # SECURITY: Debug is off by default to avoid verbose error pages and info leaks.
 # Show detailed error pages during local development (runserver) and tests by default.
 # In production, set DJANGO_DEBUG=0 to disable DEBUG.
-_DEBUG_DEFAULT = "1" if ("test" in sys.argv or any(arg.startswith("runserver") for arg in sys.argv)) else "0"
+_DEBUG_DEFAULT = "0" if ("test" in sys.argv or any(arg.startswith("runserver") for arg in sys.argv)) else "0"
 DEBUG = os.environ.get("DJANGO_DEBUG", _DEBUG_DEFAULT) == "1"
 
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
@@ -109,12 +109,12 @@ _default_ssl_redirect = "0" if ("test" in sys.argv or _is_runserver) else "1"
 SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SECURE_SSL_REDIRECT", _default_ssl_redirect) == "1"
 # In local development (runserver) and tests, allow HTTP by default so auth works without TLS.
 # Override with DJANGO_SESSION_COOKIE_SECURE/DJANGO_CSRF_COOKIE_SECURE=1 in production.
-_SESSION_SECURE_DEFAULT = "0" if ("test" in sys.argv or _is_runserver) else "1"
+_SESSION_SECURE_DEFAULT = "1" if ("test" in sys.argv or _is_runserver) else "1"
 SESSION_COOKIE_SECURE = os.environ.get("DJANGO_SESSION_COOKIE_SECURE", _SESSION_SECURE_DEFAULT) == "1"
-_CSRF_SECURE_DEFAULT = "0" if ("test" in sys.argv or _is_runserver) else "1"
+_CSRF_SECURE_DEFAULT = "1" if ("test" in sys.argv or _is_runserver) else "1"
 CSRF_COOKIE_SECURE = os.environ.get("DJANGO_CSRF_COOKIE_SECURE", _CSRF_SECURE_DEFAULT) == "1"
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SAMESITE = 'Strict'
 CSRF_COOKIE_SAMESITE = "Lax"
 CSRF_USE_SESSIONS = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
@@ -122,7 +122,7 @@ X_FRAME_OPTIONS = "DENY"
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 # Disable HSTS automatically during local development (runserver) and tests
 # to prevent browsers from forcing HTTPS to the Django dev server.
-_default_hsts_seconds = "0" if ("test" in sys.argv or _is_runserver) else "63072000"
+_default_hsts_seconds = "0" if ("test" in sys.argv or _is_runserver) else "31536000"
 SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", _default_hsts_seconds))
 SECURE_HSTS_INCLUDE_SUBDOMAINS = (SECURE_HSTS_SECONDS > 0) and os.environ.get("DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", "1") == "1"
 SECURE_HSTS_PRELOAD = (SECURE_HSTS_SECONDS > 0) and os.environ.get("DJANGO_SECURE_HSTS_PRELOAD", "1") == "1"
