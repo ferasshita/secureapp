@@ -1,0 +1,17 @@
+{% extends 'posts/base.html' %}
+{% block title %}New post — SecureApp{% endblock %}
+{% block content %}
+<div class="feed-page">
+  <div class="post-form-card">
+    <h1>New post</h1>
+    <form method="post" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="btn-row">
+        <button type="submit">Publish</button>
+        <a href="{% url 'posts:home' %}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'posts/base.html' %}
+{% block title %}Delete post — SecureApp{% endblock %}
+{% block content %}
+<div class="danger-card">
+  <h1>Delete post</h1>
+  <p>This action cannot be undone. Are you sure?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-danger">Yes, delete it</button>
+  </form>
+  <a href="{% url 'posts:home' %}" class="btn btn-secondary cancel-btn">Cancel</a>
+</div>
+{% endblock %}
