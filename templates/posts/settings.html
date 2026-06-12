@@ -36,7 +36,7 @@
       {% endfor %}
     </ul>
     <button id="register-passkey" type="button"
-            style="margin-top:14px;"
+            class="mt-14"
             data-register-options-url="{% url 'posts:passkey_register_options' %}"
             data-register-verify-url="{% url 'posts:passkey_register_verify' %}"
             data-csrf-token="{{ csrf_token }}">Add passkey</button>

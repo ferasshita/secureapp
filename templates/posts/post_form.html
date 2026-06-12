@@ -7,7 +7,7 @@
     <form method="post" enctype="multipart/form-data" autocomplete="off">
       {% csrf_token %}
       {{ form.as_p }}
-      <div style="display:flex;gap:10px;margin-top:6px;">
+      <div class="flex-row gap-10 mt-6">
         <button type="submit">Publish</button>
         <a href="{% url 'posts:home' %}" class="btn btn-secondary">Cancel</a>
       </div>

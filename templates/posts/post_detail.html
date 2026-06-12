@@ -7,7 +7,7 @@
   <img src="{% url 'posts:media' object.image_filename %}" alt="post image" width="300" />
 
   {% if object.owner == request.user %}
-    <form method="post" action="{% url 'posts:post_delete' object.pk %}" style="margin-top:20px;">
+    <form method="post" action="{% url 'posts:post_delete' object.pk %}" class="mt-20">
       {% csrf_token %}
       <button type="submit" class="btn-danger">Delete post</button>
     </form>

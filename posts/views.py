@@ -207,11 +207,11 @@ def passkey_register_options(request: HttpRequest) -> JsonResponse:
     request.session["webauthn_register_challenge"] = challenge
 
     exclude_credentials = _credential_id_descriptors(request.user)
-    # ... existing code inside your passkey_register_options view ...
+    # Provide only RP name; let the browser derive rp.id from the current origin to avoid domain mismatches.
     return JsonResponse(
         {
             "challenge": challenge,
-            "rp": {"id": settings.WEBAUTHN_RP_ID, "name": settings.WEBAUTHN_RP_NAME},
+            "rp": {"name": settings.WEBAUTHN_RP_NAME},
             "user": {
                 "id": base64.urlsafe_b64encode(str(request.user.pk).encode("utf-8")).decode("ascii").rstrip("="),
                 "name": request.user.username,

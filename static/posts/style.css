@@ -3,7 +3,8 @@
    ============================================================= */
 
 /* ── Google Fonts ───────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts are loaded via <link> in templates or preloaded to avoid CSP 'unsafe-inline' for styles. */
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap'); */
 
 /* ── Design tokens ──────────────────────────────────────────── */
 :root {
@@ -64,6 +65,19 @@
 /* ── Reset ──────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+/* ── Utilities (keep minimal; used to replace inline styles) ─ */
+.block { display: block; }
+.inline-flex { display: inline-flex; }
+.flex-row { display: flex; flex-direction: row; }
+.gap-10 { gap: 10px; }
+.mt-6 { margin-top: 6px; }
+.mt-10 { margin-top: 10px; }
+.mt-14 { margin-top: 14px; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+.text-small { font-size: 14px; }
+.text-sub { color: var(--text-sub); }
 
 body {
   font-family: var(--font);

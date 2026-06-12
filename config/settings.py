@@ -11,7 +11,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "h@w*l_$gqec22xr=6clvmj7off^a&p
 # SECURITY: Debug is off by default to avoid verbose error pages and info leaks.
 # Show detailed error pages during local development (runserver) and tests by default.
 # In production, set DJANGO_DEBUG=0 to disable DEBUG.
-_DEBUG_DEFAULT = "0" if ("test" in sys.argv or any(arg.startswith("runserver") for arg in sys.argv)) else "0"
+_DEBUG_DEFAULT = "1" if ("test" in sys.argv or any(arg.startswith("runserver") for arg in sys.argv)) else "0"
 DEBUG = os.environ.get("DJANGO_DEBUG", _DEBUG_DEFAULT) == "1"
 
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
@@ -29,6 +29,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "posts.middleware.RemoveServerHeaderMiddleware",  # SECURITY: Hide precise server stack/version
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -145,10 +146,11 @@ ADMIN_URL_PATH = _raw_admin_path.strip("/") + "/"
 CSP_DEFAULT_SRC = ("'self'",)
 CSP_IMG_SRC = ("'self'", "data:")
 CSP_SCRIPT_SRC = ("'self'",)
-CSP_STYLE_SRC = ("'self'", "'unsafe-inline'")
+CSP_STYLE_SRC = ("'self'",)
 CSP_OBJECT_SRC = ("'none'",)
 CSP_BASE_URI = ("'self'",)
 CSP_FORM_ACTION = ("'self'",)
+CSP_FRAME_ANCESTORS = ("'none'",)
 # During local dev, do not force browsers to upgrade to HTTPS for subresources.
 _CSP_UPGRADE_DEFAULT = "0" if ("test" in sys.argv or _is_runserver) else "1"
 CSP_UPGRADE_INSECURE_REQUESTS = os.environ.get("DJANGO_CSP_UPGRADE_INSECURE_REQUESTS", _CSP_UPGRADE_DEFAULT) == "1"
@@ -166,9 +168,10 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 # SECURITY: Relying party settings for passkeys/WebAuthn ceremony validation.
-WEBAUTHN_RP_ID = os.environ.get("WEBAUTHN_RP_ID", "localhost")
+# Defaults align with local dev server at 127.0.0.1:8000 to avoid RP ID/origin mismatch errors.
+WEBAUTHN_RP_ID = os.environ.get("WEBAUTHN_RP_ID", "127.0.0.1")
 WEBAUTHN_RP_NAME = os.environ.get("WEBAUTHN_RP_NAME", "Secure App")
-WEBAUTHN_ORIGIN = os.environ.get("WEBAUTHN_ORIGIN", "http://localhost")
+WEBAUTHN_ORIGIN = os.environ.get("WEBAUTHN_ORIGIN", "http://127.0.0.1:8000")
 
 # SECURITY: Dedicated audit log file; keep sensitive data out of log payloads.
 LOG_DIR = BASE_DIR / "logs"

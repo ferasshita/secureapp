@@ -8,6 +8,6 @@
     {% csrf_token %}
     <button type="submit" class="btn-danger">Yes, delete it</button>
   </form>
-  <a href="{% url 'posts:home' %}" class="btn btn-secondary" style="margin-top:10px;display:inline-flex;">Cancel</a>
+  <a href="{% url 'posts:home' %}" class="btn btn-secondary inline-flex mt-10">Cancel</a>
 </div>
 {% endblock %}

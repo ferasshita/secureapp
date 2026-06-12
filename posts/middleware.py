@@ -7,6 +7,18 @@ from django.shortcuts import redirect
 from django.urls import resolve
 
 
+class RemoveServerHeaderMiddleware:
+    """Security: Replace the Server header to avoid leaking stack versions."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response["Server"] = "SecureServer"
+        return response
+
+
 class SessionTimeoutMiddleware:
     """SECURITY: Enforce both idle timeout and absolute timeout for active sessions."""
 

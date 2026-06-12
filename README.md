@@ -41,10 +41,16 @@ pip install -r requirements.txt
 # Local development defaults (disable HTTPS redirect, allow localhost)
 export DJANGO_SECURE_SSL_REDIRECT=0
 export DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+export WEBAUTHN_RP_ID=127.0.0.1
 export WEBAUTHN_ORIGIN=http://127.0.0.1:8000
 
 python manage.py migrate
 python manage.py runserver
+
+# Note on passkeys/WebAuthn during local development:
+# Use the same hostname you open in the browser (http://127.0.0.1:8000 or http://localhost:8000)
+# consistently. The app now derives the WebAuthn RP ID from your current origin
+# to avoid "invalid domain" errors if you switch between hostnames.
 ```
 
 > 💡 To persist these variables, add them to your shell profile.  
