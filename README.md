@@ -68,7 +68,7 @@ python manage.py createsuperuser
 python manage.py loaddata sample_posts
 ```
 
-Visit [http://127.0.0.1:8000](http://127.0.0.1:8000) to see the posting system.
+Visit [http://localhost:8000](http://localhost:8000) to see the posting system.
 
 ---
 
