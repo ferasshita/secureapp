@@ -12,7 +12,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "h@w*l_$gqec22xr=6clvmj7off^a&p
 # Show detailed error pages during local development (runserver) and tests by default.
 # In production, set DJANGO_DEBUG=0 to disable DEBUG.
 _DEBUG_DEFAULT = "1" if ("test" in sys.argv or any(arg.startswith("runserver") for arg in sys.argv)) else "0"
-DEBUG = os.environ.get("DJANGO_DEBUG", _DEBUG_DEFAULT) == "1"
+DEBUG = os.environ.get("DJANGO_DEBUG", _DEBUG_DEFAULT) == "0"
 
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
 
